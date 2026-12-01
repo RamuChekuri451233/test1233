@@ -1,0 +1,44 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.util.ArrayList;
+import java.util.List;
+
+public class UserService {
+
+    public List<String> getUsers(String filePath) {
+        List<String> users = new ArrayList<>();
+        BufferedReader reader = null;
+
+        try {
+            reader = new BufferedReader(new FileReader(filePath));
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                users.add(line.trim());
+            }
+        } catch (Exception e) {
+            System.out.println("Error occurred");
+        }
+
+        return users;
+    }
+
+    public String findUser(List<String> users, String username) {
+        for (String user : users) {
+            if (user.equalsIgnoreCase(username)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public static void main(String[] args) {
+        UserService service = new UserService();
+
+        List<String> users = service.getUsers("users.txt");
+
+        System.out.println(
+            service.findUser(users, null).toUpperCase()
+        );
+    }
+}
